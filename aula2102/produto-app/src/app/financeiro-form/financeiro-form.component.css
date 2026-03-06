@@ -1,0 +1,83 @@
+.form-box {
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid #d8e4f2;
+  padding: 12px;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+.campo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  color: #25425f;
+  font-weight: 600;
+}
+
+input,
+select {
+  border: 1px solid #c8d7e7;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #c6dcff;
+  border-color: #7aa9e6;
+}
+
+.descricao {
+  grid-column: 1 / -1;
+}
+
+.acoes {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-secondary {
+  border-radius: 10px;
+  padding: 9px 12px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #eaf2fa;
+  color: #23496e;
+  border: 1px solid #c7dbef;
+}
+
+@media (max-width: 680px) {
+  .campo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes {
+    flex-direction: column;
+  }
+}

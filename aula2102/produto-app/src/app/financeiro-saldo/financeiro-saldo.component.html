@@ -1,0 +1,25 @@
+<section class="saldo-box">
+  <div class="saldo-head">
+    <h3>Resumo financeiro</h3>
+  </div>
+
+  <p *ngIf="carregando" class="saldo-status">Atualizando resumo...</p>
+  <p *ngIf="erro" class="saldo-status erro">{{ erro }}</p>
+
+  <div class="saldo-grid" *ngIf="saldo">
+    <article class="saldo-card entrada">
+      <p>Entradas</p>
+      <strong>{{ formatarMoeda(saldo.totalEntradas) }}</strong>
+    </article>
+
+    <article class="saldo-card saida">
+      <p>Saidas</p>
+      <strong>{{ formatarMoeda(saldo.totalSaidas) }}</strong>
+    </article>
+
+    <article class="saldo-card total">
+      <p>Saldo atual</p>
+      <strong>{{ formatarMoeda(saldo.saldo) }}</strong>
+    </article>
+  </div>
+</section>

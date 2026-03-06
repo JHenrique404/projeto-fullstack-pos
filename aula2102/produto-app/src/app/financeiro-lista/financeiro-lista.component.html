@@ -1,0 +1,36 @@
+<section>
+  <div class="lista-vazia" *ngIf="movimentacoes.length === 0">
+    <h4>Nenhuma movimentacao encontrada</h4>
+    <p>Crie uma nova movimentacao ou ajuste os filtros para continuar.</p>
+  </div>
+
+  <div class="table-wrapper" *ngIf="movimentacoes.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Categoria</th>
+          <th>Valor</th>
+          <th>Data</th>
+          <th>Descricao</th>
+          <th class="acoes-col">Acoes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mov of movimentacoes">
+          <td>
+            <span [ngClass]="classeTipo(mov.tipo)">{{ mov.tipo }}</span>
+          </td>
+          <td>{{ mov.categoria }}</td>
+          <td class="valor">{{ formatarMoeda(mov.valor) }}</td>
+          <td>{{ mov.data | date:'dd/MM/yyyy' }}</td>
+          <td>{{ mov.descricao || '-' }}</td>
+          <td class="acoes-col">
+            <button type="button" class="btn-acao editar" (click)="editarRegistro(mov._id)">Editar</button>
+            <button type="button" class="btn-acao remover" (click)="removerRegistro(mov._id)">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,88 @@
+.table-wrapper {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e0e9f4;
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #f3f8ff;
+  color: #264664;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.valor {
+  font-weight: 700;
+  color: #1f3957;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.badge.entrada {
+  background: #e7f7ef;
+  color: #1f7647;
+}
+
+.badge.saida {
+  background: #ffedeb;
+  color: #a02d21;
+}
+
+.acoes-col {
+  white-space: nowrap;
+}
+
+.btn-acao {
+  border: 1px solid #ccdaea;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  margin-right: 6px;
+  background: #f5f9ff;
+}
+
+.btn-acao.editar {
+  color: #1e4d86;
+}
+
+.btn-acao.remover {
+  color: #9a2f23;
+}
+
+.lista-vazia {
+  border: 1px dashed #c6d8eb;
+  border-radius: 14px;
+  padding: 22px;
+  background: #f8fbff;
+  text-align: center;
+}
+
+.lista-vazia h4 {
+  margin: 0 0 6px;
+}
+
+.lista-vazia p {
+  margin: 0;
+  color: var(--muted);
+}

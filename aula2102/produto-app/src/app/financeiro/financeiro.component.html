@@ -1,0 +1,144 @@
+<section class="financeiro-page">
+  <app-financeiro-saldo
+    [dataInicio]="filtro.dataInicio"
+    [dataFim]="filtro.dataFim"
+    [refreshToken]="resumoRefreshToken"
+  ></app-financeiro-saldo>
+
+  <section class="toolbar-card">
+    <div>
+      <p class="section-kicker">Gestao financeira</p>
+      <h2>Movimentacoes</h2>
+      <p class="section-subtitle">
+        Acompanhe, filtre e registre entradas e saidas.
+      </p>
+    </div>
+
+    <button type="button" class="btn-primary" (click)="abrirNovaMovimentacao()">
+      + Nova movimentacao
+    </button>
+  </section>
+
+  <section class="painel-movimentacoes">
+    <div class="filtros-header">
+      <h3>Filtros</h3>
+    </div>
+
+    <div class="filtros-grid">
+      <label class="campo-tipo">
+        Tipo
+        <select
+          [(ngModel)]="filtro.tipo"
+          (ngModelChange)="onFiltroAlterado()"
+          name="filtroTipo"
+        >
+          <option value="">Todos</option>
+          <option value="entrada">Entrada</option>
+          <option value="saida">Saida</option>
+        </select>
+      </label>
+
+      <label class="campo-categoria">
+        Categoria
+        <input
+          type="text"
+          [(ngModel)]="filtro.categoria"
+          (ngModelChange)="onCategoriaAlterada()"
+          name="filtroCategoria"
+          placeholder="Ex.: Alimentacao"
+        />
+      </label>
+
+      <label class="campo-data">
+        Data inicio
+        <input
+          type="date"
+          [(ngModel)]="filtro.dataInicio"
+          (ngModelChange)="onFiltroAlterado()"
+          name="filtroDataInicio"
+        />
+      </label>
+
+      <label class="campo-data">
+        Data fim
+        <input
+          type="date"
+          [(ngModel)]="filtro.dataFim"
+          (ngModelChange)="onFiltroAlterado()"
+          name="filtroDataFim"
+        />
+      </label>
+
+      <div class="filtro-limpar">
+        <button type="button" class="btn-secondary" (click)="limparFiltro()">
+          Limpar
+        </button>
+      </div>
+    </div>
+
+    <hr class="painel-separador" />
+
+    <p *ngIf="carregando" class="status-msg">Carregando movimentacoes...</p>
+    <p *ngIf="erro" class="status-msg erro">{{ erro }}</p>
+
+    <div class="lista-header">
+      <h3>Lista de movimentacoes</h3>
+      <span>
+        {{ inicioItemAtual }}-{{ fimItemAtual }} de {{ movimentacoes.length }}
+      </span>
+    </div>
+
+    <app-financeiro-lista
+      [movimentacoes]="movimentacoesPaginadas"
+      (editar)="editarMovimentacao($event)"
+      (remover)="removerMovimentacao($event)"
+    ></app-financeiro-lista>
+
+    <div class="paginacao" *ngIf="mostrarPaginacao">
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="paginaAnterior()"
+        [disabled]="paginaAtual === 1"
+      >
+        Anterior
+      </button>
+
+      <span class="pagina-info"
+        >Pagina {{ paginaAtual }} de {{ totalPaginas }}</span
+      >
+
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="proximaPagina()"
+        [disabled]="paginaAtual === totalPaginas"
+      >
+        Proxima
+      </button>
+    </div>
+  </section>
+</section>
+
+<section class="modal-overlay" *ngIf="modalAberto" (click)="fecharModal()">
+  <article class="modal-card" (click)="$event.stopPropagation()">
+    <header class="modal-header">
+      <h3>{{ editandoId ? "Editar movimentacao" : "Nova movimentacao" }}</h3>
+      <button
+        type="button"
+        class="modal-close"
+        (click)="fecharModal()"
+        aria-label="Fechar"
+      >
+        x
+      </button>
+    </header>
+
+    <app-financeiro-form
+      [movimentacao]="movimentacaoEmEdicao"
+      [editando]="!!editandoId"
+      (salvar)="salvarMovimentacao($event)"
+      (cancelar)="cancelarEdicao()"
+    ></app-financeiro-form>
+  </article>
+</section>

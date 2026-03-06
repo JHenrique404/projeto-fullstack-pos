@@ -1,0 +1,7 @@
+<h2>Lista de Produtos</h2>
+
+<ul>
+  <li *ngFor="let produto of produtos">
+    {{ produto.nome }} - {{ produto.categoria }} - R$ {{ produto.valor }}
+  </li>
+</ul>

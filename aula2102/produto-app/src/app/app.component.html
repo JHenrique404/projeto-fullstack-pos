@@ -1,0 +1,105 @@
+<header class="topbar" *ngIf="mostrarHeader">
+  <div class="topbar-brand">
+    <p class="topbar-kicker">Painel Financeiro</p>
+    <h1>Controle de Movimentacoes</h1>
+  </div>
+
+  <div class="topbar-user" *ngIf="usuarioLogado as user">
+    <span class="user-chip">{{ user.nome }} ({{ user.email }})</span>
+    <span class="plan-chip" [class.pro]="user.plano === 'pro'">
+      Plano: {{ user.plano | uppercase }}
+    </span>
+    <button
+      type="button"
+      class="btn-pro"
+      *ngIf="user.plano === 'normal'"
+      (click)="abrirModalPro()"
+    >
+      PRO+
+    </button>
+    <button type="button" class="btn-sair" (click)="sair()">Sair</button>
+  </div>
+</header>
+
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>
+
+<section
+  class="modal-overlay"
+  *ngIf="modalProAberto"
+  (click)="fecharModalPro()"
+>
+  <article class="modal-card" (click)="$event.stopPropagation()">
+    <header class="modal-head">
+      <div>
+        <p class="modal-kicker">Upgrade de plano</p>
+        <h3>Escolha o melhor plano para você</h3>
+        <p class="modal-subtitle">Teste gratis por 1 semana no PRO+.</p>
+      </div>
+      <button
+        type="button"
+        class="modal-close"
+        (click)="fecharModalPro()"
+        aria-label="Fechar"
+      >
+        x
+      </button>
+    </header>
+
+    <section class="planos-grid">
+      <article class="plano-card normal">
+        <span class="plano-tag">Plano atual</span>
+        <h4>Normal</h4>
+        <p class="plano-preco">Gratis</p>
+        <ul>
+          <li>Até 2 entradas</li>
+          <li>Até 2 saídas</li>
+          <li>Resumo financeiro</li>
+          <li>Filtros e paginação</li>
+        </ul>
+      </article>
+
+      <article class="plano-card pro">
+        <span class="plano-tag destaque">Recomendado</span>
+        <h4>PRO+</h4>
+        <p class="plano-preco">Teste gratis por 1 semana</p>
+        <ul>
+          <li>Entradas ilimitadas</li>
+          <li>Saídas ilimitadas</li>
+          <li>Fluxo completo sem bloqueio</li>
+          <li>Futuras features primeiro</li>
+        </ul>
+
+        <button
+          type="button"
+          class="btn-pro"
+          (click)="ativarPro()"
+          [disabled]="carregandoUpgrade"
+        >
+          {{ carregandoUpgrade ? "Ativando..." : "Ativar PRO+" }}
+        </button>
+      </article>
+    </section>
+
+    <p *ngIf="erroUpgrade" class="modal-erro">{{ erroUpgrade }}</p>
+  </article>
+</section>
+
+<section class="fogos-overlay" *ngIf="celebracaoAtiva">
+  <h2 class="fogos-titulo">PRO+ ATIVADO!</h2>
+  <p class="fogos-subtitulo">Upgrade concluido com sucesso</p>
+
+  <span
+    class="fogo"
+    *ngFor="let p of particulasFogos"
+    [style.left.%]="p.left"
+    [style.top.%]="p.top"
+    [style.width.px]="p.tamanho"
+    [style.height.px]="p.tamanho"
+    [style.background]="p.cor"
+    [style.--dx.px]="p.dx"
+    [style.--dy.px]="p.dy"
+    [style.animationDelay.s]="p.delay"
+  ></span>
+</section>

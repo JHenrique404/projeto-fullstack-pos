@@ -1,0 +1,81 @@
+<section class="auth-page">
+  <article class="auth-card">
+    <header class="auth-header">
+      <p class="auth-kicker">Controle Financeiro</p>
+      <h2>{{ modo === 'login' ? 'Entrar' : 'Criar conta' }}</h2>
+      <p class="auth-subtitle">Acesse sua conta para gerenciar suas movimentações.</p>
+    </header>
+
+    <div class="modo-switch">
+      <button type="button" [class.ativo]="modo === 'login'" (click)="alternarModo('login')">Login</button>
+      <button type="button" [class.ativo]="modo === 'cadastro'" (click)="alternarModo('cadastro')">Cadastro</button>
+    </div>
+
+    <form *ngIf="modo === 'login'" (ngSubmit)="entrar()" #formLogin="ngForm" class="auth-form">
+      <label>
+        E-mail
+        <input
+          type="email"
+          [(ngModel)]="loginModel.email"
+          name="loginEmail"
+          required
+          autocomplete="username"
+        />
+      </label>
+
+      <label>
+        Senha
+        <input
+          type="password"
+          [(ngModel)]="loginModel.senha"
+          name="loginSenha"
+          required
+          minlength="6"
+          autocomplete="current-password"
+        />
+        <small class="senha-hint">Mínimo de 6 caracteres.</small>
+      </label>
+
+      <button type="submit" class="btn-submit" [disabled]="formLogin.invalid || carregando">
+        {{ carregando ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <form *ngIf="modo === 'cadastro'" (ngSubmit)="cadastrar()" #formCadastro="ngForm" class="auth-form">
+      <label>
+        Nome
+        <input type="text" [(ngModel)]="cadastroModel.nome" name="cadNome" required minlength="2" />
+      </label>
+
+      <label>
+        E-mail
+        <input
+          type="email"
+          [(ngModel)]="cadastroModel.email"
+          name="cadEmail"
+          required
+          autocomplete="username"
+        />
+      </label>
+
+      <label>
+        Senha
+        <input
+          type="password"
+          [(ngModel)]="cadastroModel.senha"
+          name="cadSenha"
+          required
+          minlength="6"
+          autocomplete="new-password"
+        />
+        <small class="senha-hint">Mínimo de 6 caracteres.</small>
+      </label>
+
+      <button type="submit" class="btn-submit" [disabled]="formCadastro.invalid || carregando">
+        {{ carregando ? 'Cadastrando...' : 'Cadastrar e entrar' }}
+      </button>
+    </form>
+
+    <p *ngIf="erro" class="erro">{{ erro }}</p>
+  </article>
+</section>
